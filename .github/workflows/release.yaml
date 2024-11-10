@@ -36,9 +36,7 @@ on:
 env:
   RUST_BACKTRACE: 1
 concurrency:
-  group: ${{ github.workflow }}
-permissions:
-  contents: read
+    group: ${{ github.workflow }}
 jobs:
   release:
     name: Semantic Release
