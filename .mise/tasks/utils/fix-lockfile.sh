@@ -10,7 +10,10 @@
 set -euo pipefail
 
 log() { printf '[utils:fix-lockfile] %s\n' "$*"; }
-die() { printf '[utils:fix-lockfile] ERROR: %s\n' "$*" >&2; exit 1; }
+die() {
+    printf '[utils:fix-lockfile] ERROR: %s\n' "$*" >&2
+    exit 1
+}
 require_cmd() { command -v "$1" >/dev/null 2>&1 || die "missing required command: $1"; }
 
 if [[ "$#" -ne 0 ]]; then
