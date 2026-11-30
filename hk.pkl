@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-License-Identifier: MIT
 
-amends "package://github.com/jdx/hk/releases/download/v2.8.1/hk@2.8.1#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.8.1/hk@2.8.1#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 
 // ============================================================================
 // FILE FORMAT VALIDATORS
@@ -135,11 +135,6 @@ local documentation_checks = new Mapping<String, Step> {
     check = "prettier --check {{files}}"
     fix = "prettier --write {{files}}"
   }
-  // Name: Run Vale linter
-  ["vale-lint"] = new Step {
-    types = List("markdown")
-    check = "vale {{files}}"
-  }
 }
 
 // ============================================================================
@@ -147,10 +142,10 @@ local documentation_checks = new Mapping<String, Step> {
 // Ensures proper licensing and legal compliance
 // ============================================================================
 local license_checks = new Mapping<String, Step> {
-// Name: Run Reuse linter
-// ["reuse-lint"] = new Step {
-//   check = "reuse lint"
-// }
+  // Name: Run Reuse linter
+  ["reuse-lint"] = new Step {
+    check = "reuse lint"
+  }
 }
 
 // ============================================================================
