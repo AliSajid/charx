@@ -5,13 +5,18 @@
 version = 1
 
 [[annotations]]
-path = [".gitignore", ".secrets.baseline", ".markdownlintignore"]
+path = [
+    ".gitignore",
+    ".secrets.baseline",
+    ".markdownlintignore",
+    ".github/jactionlint-baseline.json",
+]
 precedence = "override"
 SPDX-FileCopyrightText = "2022 - Ali Sajid Imami"
 SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
-path = "Cargo.lock"
+path = ["Cargo.lock", "mise.lock"]
 precedence = "override"
 SPDX-FileCopyrightText = "2022 - Ali Sajid Imami"
 SPDX-License-Identifier = "0BSD"
@@ -50,6 +55,17 @@ SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = [".github/logos/*.svg"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 - Ali Sajid Imami"
+SPDX-License-Identifier = "CC0-1.0"
+
+[[annotations]]
+path = [
+    ".mise/locks/**/*.yaml",
+    ".mise/locks/**/*.toml",
+    ".mise/locks/**/*.json",
+    ".mise/locks/**/*.lock",
+]
 precedence = "override"
 SPDX-FileCopyrightText = "2026 - Ali Sajid Imami"
 SPDX-License-Identifier = "CC0-1.0"
