@@ -17,8 +17,6 @@ name = "charx"
 path = "src/lib.rs"
 crate-type = ["staticlib", "dylib", "lib"]
 
-[dependencies]
-
 [profile.dev]
 opt-level = 0
 debug = true
