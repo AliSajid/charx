@@ -42,6 +42,8 @@ jobs:
           - ubuntu-26.04
           - windows-2025
           - macos-26
+        profile:
+          - default
         include:
           - os: windows-2025
             logo: windows
@@ -57,6 +59,7 @@ jobs:
             label: nightly
           - rust: 1.59.0
             label: msrv
+            profile: minimal
     if: |
       ${{github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'push' && inputs.source_changed == true) }}
@@ -81,8 +84,8 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           mise_toml: |
             [tools]
-            rust = {version = "${{matrix.rust}}", profile = "default"}
-            "aqua:nextest-rs/nextest/cargo-nextest" = "0.9.129"
+            rust = {version = "${{matrix.rust}}", profile = "${{matrix.profile}}"}
+            cargo-nextest = "0.9.152"
       - name: Cargo Build
         run: mise run build
       - name: Cargo Test
