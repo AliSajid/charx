@@ -163,6 +163,11 @@ version = "0.13.14"
 backend = "cargo:cargo-edit"
 specifiers = ["0.13.14"]
 
+[[tools."cargo:cargo-shear"]]
+version = "1.14.1"
+backend = "cargo:cargo-shear"
+specifiers = ["1.14.1"]
+
 [[tools."cargo:cargo-toml-lint"]]
 version = "0.1.1"
 backend = "cargo:cargo-toml-lint"
