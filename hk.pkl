@@ -128,6 +128,12 @@ local dependency_checks = new Mapping<String, Step> {
   check = "cargo shear --frozen"
   fix = "carg shear --fix"
   }
+  // Name: Sort the dependencies and workspace members
+  ["cargo-sort"] = new Step {
+  glob = "Cargo.toml$"
+  check = "cargo sort --check"
+  fix = "cargo sort"
+  }
 }
 
 // ============================================================================
