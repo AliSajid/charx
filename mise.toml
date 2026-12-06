@@ -25,5 +25,5 @@ jq = "1.8.2"
 python = "3.15"
 rust = { version = "stable", profile = "minimal", mr_boxington = false, components = "rustfmt, clippy" }
 taplo = "0.10.0"
-uv = "0.13.10"
+uv = "0.13.13"
 yamllint = "1.38.0"
