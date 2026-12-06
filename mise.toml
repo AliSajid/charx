@@ -6,9 +6,9 @@
 binstall_only = false
 
 [tools]
-"aqua:nextest-rs/nextest/cargo-nextest" = "0.9.152"
 "aqua:taiki-e/cargo-llvm-cov" = "0.9.3"
 cargo-binstall = "1.29.0"
+cargo-nextest = "0.9.152"
 "cargo:bacon" = "3.26.0"
 "cargo:cargo-about" = "0.9.3"
 "cargo:cargo-audit" = "0.23.0"
