@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 600
     container:
-      image: xd009642/tarpaulin:develop-nightly@sha256:cbffe9132ffb54c6e4b5c0fcbce0182f59193775c90425ff79920f6e0c44b69d
+      image: xd009642/tarpaulin:develop-nightly@sha256:f17bcd41602cb7e16b0b548e4741d54222ccb74e6c40ef6e02676000512fd1b5
       options: --security-opt seccomp=unconfined
     steps:
       - name: Harden the runner (Audit all outbound calls)
