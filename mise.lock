@@ -399,10 +399,10 @@ url_api = "https://api.github.com/repos/jqlang/jq/releases/assets/453012788"
 provenance = "github-attestations"
 
 [[tools."npm:prettier"]]
-version = "3.10.1"
-aube = { path = ".mise/locks/npm-prettier/3.10.1", digest = "sha256:0ebe282452b076beda3f3ecf1bfab4cdd9ae1967f42e2d5495d9ab989b664281" }
+version = "3.10.2"
+aube = { path = ".mise/locks/npm-prettier/3.10.2", digest = "sha256:36e8f77a079aa521f032fcec74f76f82f2366946c78757f575dabafbfdeed730" }
 backend = "npm:prettier"
-specifiers = ["3.10.1"]
+specifiers = ["3.10.2"]
 
 [[tools."pypi:reuse"]]
 version = "6.3.0"
