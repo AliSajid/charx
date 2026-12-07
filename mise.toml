@@ -22,6 +22,7 @@ hk = { version = "2.15.0", workflow = "release.yml" }
 jactionlint = { version = "latest", workflow = "release.yaml" }
 jq = "1.8.2"
 "npm:prettier" = "3.10.2"
+pnpm = "12.26.0"
 "pypi:reuse" = "6.3.0"
 "pypi:texthooks" = "1.0.0"
 python = "3.15"
