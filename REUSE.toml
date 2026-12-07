@@ -28,7 +28,6 @@ path = [
     "renovate.json",
     ".markdownlint.json",
     ".vale.ini",
-    ".releaserc.yml",
     "OSSMETADATA",
 ]
 precedence = "override"
