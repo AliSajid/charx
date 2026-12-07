@@ -26,7 +26,6 @@ path = [
     "licenses_report.json",
     "renovate.json",
     ".markdownlint.json",
-    ".vale.ini",
     "OSSMETADATA",
 ]
 precedence = "override"
@@ -41,12 +40,6 @@ SPDX-License-Identifier = "CC0-1.0"
 
 [[annotations]]
 path = ["CHANGELOG.md"]
-precedence = "override"
-SPDX-FileCopyrightText = "2022 - Ali Sajid Imami"
-SPDX-License-Identifier = "CC0-1.0"
-
-[[annotations]]
-path = ["meta/vale-styles/config/vocabularies/**/*.txt"]
 precedence = "override"
 SPDX-FileCopyrightText = "2022 - Ali Sajid Imami"
 SPDX-License-Identifier = "CC0-1.0"
