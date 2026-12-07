@@ -14,9 +14,6 @@ target/
 
 !scripts/
 
-meta/vale-styles/*
-!meta/vale-styles/config/
-
 ltex.*
 
 node_modules/
