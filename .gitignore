@@ -17,3 +17,12 @@ target/
 ltex.*
 
 node_modules/
+
+### macOS ###
+.DS_Store
+
+### opencode ###
+.omo/
+
+### wrangler ###
+.wrangler/
