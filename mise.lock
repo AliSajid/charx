@@ -522,6 +522,53 @@ specifiers = ["stable"]
 components = "clippy,rustfmt"
 profile = "minimal"
 
+[[tools.shellcheck]]
+version = "0.12.0"
+backend = "aqua:koalaman/shellcheck"
+specifiers = ["0.12.0"]
+
+[tools.shellcheck."platforms.linux-arm64"]
+checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
+
+[tools.shellcheck."platforms.linux-arm64-musl"]
+checksum = "sha256:ce1d8583a588c1065afc6808ee2d80746d463228323281e625300b3c5df35491"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569078"
+
+[tools.shellcheck."platforms.linux-x64"]
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
+
+[tools.shellcheck."platforms.linux-x64-musl"]
+checksum = "sha256:28827970d4166f58329182a0593f506ea54b40e34f18414ff43392baff9dc754"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.linux.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569156"
+
+[tools.shellcheck."platforms.macos-arm64"]
+checksum = "sha256:4ea9ce683eb2a3350fb87940161b0c2c15e5d98dff3f410860401c9c9664c11a"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.aarch64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569010"
+
+[tools.shellcheck."platforms.macos-x64"]
+checksum = "sha256:31b90f7479ff233e612e5a30b8120bd16194bc7453e9dfdbec40328ad791850a"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.darwin.x86_64.tar.xz"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569011"
+
+[tools.shellcheck."platforms.windows-x64"]
+checksum = "sha256:42c9b96f4fe8a066c2895af28eb6ddfc95cc90ec17d0b7ddb8ced40237418507"
+checksum_source = "mise-versions"
+url = "https://github.com/koalaman/shellcheck/releases/download/v0.12.0/shellcheck-v0.12.0.zip"
+url_api = "https://api.github.com/repos/koalaman/shellcheck/releases/assets/825569174"
+
 [[tools.taplo]]
 version = "0.10.0"
 backend = "aqua:tamasfe/taplo"
@@ -609,6 +656,53 @@ url = "https://github.com/astral-sh/uv/releases/download/0.13.13/uv-x86_64-pc-wi
 url_api = "https://api.github.com/repos/astral-sh/uv/releases/assets/832744048"
 provenance = "github-attestations"
 
+[[tools.vale]]
+version = "3.30.0"
+backend = "aqua:errata-ai/vale"
+specifiers = ["3.30.0"]
+
+[tools.vale."platforms.linux-arm64"]
+checksum = "sha256:0ca729cfa7bf51f92033c7524a1c8ec9dfe8f6636935de0dc87d8a77ff5b0584"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117324"
+
+[tools.vale."platforms.linux-arm64-musl"]
+checksum = "sha256:0ca729cfa7bf51f92033c7524a1c8ec9dfe8f6636935de0dc87d8a77ff5b0584"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117324"
+
+[tools.vale."platforms.linux-x64"]
+checksum = "sha256:7405d6da97dc2484650a96fefad003f844ff968def2d7a816e6953f001ab4819"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_Linux_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117322"
+
+[tools.vale."platforms.linux-x64-musl"]
+checksum = "sha256:7405d6da97dc2484650a96fefad003f844ff968def2d7a816e6953f001ab4819"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_Linux_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117322"
+
+[tools.vale."platforms.macos-arm64"]
+checksum = "sha256:c8680746aef073cbb35d84b4e56de5c0d62d03e6d8b7eb6335410c145731cfdc"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_macOS_arm64.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117328"
+
+[tools.vale."platforms.macos-x64"]
+checksum = "sha256:8e2f00a4b64a211b47ec97303c15cea6ded191d83baf3d548782194fbc4523fa"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_macOS_64-bit.tar.gz"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117323"
+
+[tools.vale."platforms.windows-x64"]
+checksum = "sha256:83d386e01822990132e40cdaa7290f72dd06622b3198b49ebfcfc6ef915dcf6d"
+checksum_source = "mise-versions"
+url = "https://github.com/vale-cli/vale/releases/download/v3.30.0/vale_3.30.0_Windows_64-bit.zip"
+url_api = "https://api.github.com/repos/vale-cli/vale/releases/assets/837117392"
+
 [[tools.wrangler]]
 version = "4.171.0"
 aube = { path = ".mise/locks/wrangler/4.171.0~d1f80b8e", digest = "sha256:7eec99dd3c0bcad07e8d3bce37aa06f65096b1da82afd4dc76df07f189094839" }
@@ -617,6 +711,53 @@ specifiers = ["4.171.0"]
 
 [tools.wrangler.options]
 allow_builds = '["esbuild", "sharp", "workerd"]'
+
+[[tools.yamlfmt]]
+version = "0.21.0"
+backend = "aqua:google/yamlfmt"
+specifiers = ["0.21.0"]
+
+[tools.yamlfmt."platforms.linux-arm64"]
+checksum = "sha256:5b2689c963b177271330c5ce8ca7396751107e5a826be46f03d2cb9b6f0c7784"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650208"
+
+[tools.yamlfmt."platforms.linux-arm64-musl"]
+checksum = "sha256:5b2689c963b177271330c5ce8ca7396751107e5a826be46f03d2cb9b6f0c7784"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650208"
+
+[tools.yamlfmt."platforms.linux-x64"]
+checksum = "sha256:1f300d9257b232bb3b541d7fb1b0e6b3c121bcbab381c86cd38cb8722be8a566"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650203"
+
+[tools.yamlfmt."platforms.linux-x64-musl"]
+checksum = "sha256:1f300d9257b232bb3b541d7fb1b0e6b3c121bcbab381c86cd38cb8722be8a566"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650203"
+
+[tools.yamlfmt."platforms.macos-arm64"]
+checksum = "sha256:4b417ecb94339d57e4c122ecc948c1a00fe328b5853266de9806e652a92858fa"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650209"
+
+[tools.yamlfmt."platforms.macos-x64"]
+checksum = "sha256:060e943bcb8583c456810eb1ff4721b4f46c4a0c1a4432449d5dc3bbfe29a22b"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650207"
+
+[tools.yamlfmt."platforms.windows-x64"]
+checksum = "sha256:07f80ce5d741eb4b0a9380ac78a19c7cb5bd44e2a9a47a5a04839e3ba54dd463"
+checksum_source = "mise-versions"
+url = "https://github.com/google/yamlfmt/releases/download/v0.21.0/yamlfmt_0.21.0_Windows_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/google/yamlfmt/releases/assets/336650206"
 
 [[tools.yamllint]]
 version = "1.38.0"
