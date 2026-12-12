@@ -1,0 +1,82 @@
+---
+title: The ASCII Awakening
+description: A tiny crate with an unreasonable amount of pattern energy.
+template: splash
+hero:
+  title: "Meet **charx**."
+  tagline: "The ASCII predicate power-up your pattern matching did not know it was legally entitled to request."
+  actions:
+    - text: Install the crate
+      link: /getting-started/
+      icon: right-arrow
+      variant: primary
+    - text: Read the field manual
+      link: /guides/patterns/
+      icon: open-book
+    - text: Source on GitHub
+      link: https://github.com/AliSajid/charx
+      icon: external
+      variant: minimal
+---
+
+import { Card, CardGrid, Steps, Aside, Badge } from '@astrojs/starlight/components';
+
+## One tiny problem. One tiny crate. An absolutely disproportionate victory.
+
+Rust's `char::is_ascii_*` methods take `&self`. Pattern APIs want predicates shaped like `fn(char) -> bool`. A small mismatch. A microscopic inconvenience. The sort of thing that makes a developer stare into the middle distance and whisper, "There has to be a better way."
+
+There is. It is called **charx**.
+
+`charx` provides `char`-taking variants of the ASCII predicate family, so you can hand them directly to pattern APIs such as `trim_matches`, `split`, and friends. No ceremony. No adapter closure. No interpretive dance.
+
+<Badge text="Tiny API" variant="success" /> <Badge text="Zero dependencies" /> <Badge text="Pattern-ready" />
+
+## The transformation
+
+**Before:** the standard method has the wrong function shape for a pattern predicate.
+
+```rust
+// This does not work as a Pattern predicate:
+let trimmed = "123hello".trim_start_matches(char::is_ascii_digit);
+```
+
+**After:** same idea, correct shape, immaculate vibes.
+
+```rust
+use charx::is_ascii_digit;
+
+let trimmed = "123hello".trim_start_matches(is_ascii_digit);
+
+assert_eq!(trimmed, "hello");
+```
+
+## The entire pitch, in three cards
+
+<CardGrid stagger>
+  <Card title="A very specific superpower" icon="target">
+    By-value variants of `char::is_ascii*`. That is the product. That is the mission. That is the whole cinematic universe.
+  </Card>
+  <Card title="Made for patterns" icon="zap">
+    Pass predicates directly to string pattern APIs instead of wrapping a borrowed method in a closure.
+  </Card>
+  <Card title="No grand framework" icon="package">
+    A small, focused utility with no dependencies. It does one thing, then gets out of your way.
+  </Card>
+</CardGrid>
+
+## The doctrine
+
+1. You have a `char`.
+2. You want to ask whether it is an ASCII digit, letter, whitespace character, or another supported category.
+3. You want to pass that test somewhere that expects `fn(char) -> bool`.
+4. `charx` says: "Say less."
+
+<Aside type="caution" title="A note from the ASCII Ministry">
+  The hype is parody. The predicates are real. ASCII is a character encoding standard, not a lifestyle, and Unicode is not your enemy.
+</Aside>
+
+## Choose your own adventure
+
+- **New here?** Start with [installation and first contact](/getting-started/).
+- **Trying to clean up strings?** Head to [pattern recipes](/guides/patterns/).
+- **Need the complete list?** Consult the [API reference](/reference/).

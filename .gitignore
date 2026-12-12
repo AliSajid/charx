@@ -17,5 +17,12 @@ target/
 ltex.*
 
 node_modules/
-package-lock.json
-package.json
+
+### macOS ###
+.DS_Store
+
+### opencode ###
+.omo/
+
+### wrangler ###
+.wrangler/

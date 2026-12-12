@@ -14,8 +14,14 @@ import "hk:/Builtins.pkl"
 local file_format_checks = new Mapping<String, Step> {
   ["check-json"] = Builtins.jq
   ["check-toml"] = Builtins.taplo
-  ["yamlfmt"] = Builtins.yamlfmt
-  ["markdownlint"] = Builtins.markdown_lint
+  ["yamlfmt"] = (Builtins.yamlfmt) {
+    exclude = List(".mise/**/*.yaml")
+  }
+  ["markdownlint"] = new Step {
+    fix = "markdownlint-cli2 {{files}}"
+    check = "markdownlint-cli2 --fix {{files}}"
+    types = List("markdown")
+  }
   ["shellcheck"] = Builtins.shellcheck
 }
 
@@ -53,6 +59,7 @@ local text_encoding_fixers = new Mapping<String, Step> {
   }
   ["fix-unicode-dashes"] = new Step {
     fix = "fix-unicode-dashes {{files}}"
+    exclude = List("website/charx-docs/dist")
   }
 }
 

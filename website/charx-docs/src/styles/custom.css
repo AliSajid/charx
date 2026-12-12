@@ -1,0 +1,57 @@
+:root {
+  --sl-color-accent-low: #35210f;
+  --sl-color-accent: #ff9b35;
+  --sl-color-accent-high: #ffe0b8;
+  --sl-color-white: #fff8ef;
+  --sl-color-gray-1: #f0e5d8;
+  --sl-color-gray-2: #c9b9a7;
+  --sl-color-gray-3: #95816c;
+  --sl-color-gray-4: #665443;
+  --sl-color-gray-5: #3b3027;
+  --sl-color-gray-6: #211b17;
+  --sl-color-black: #17120f;
+  --sl-font-system: ui-sans-serif, system-ui, sans-serif;
+  --sl-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+:root[data-theme='light'] {
+  --sl-color-accent-low: #ffe8d0;
+  --sl-color-accent: #a94d00;
+  --sl-color-accent-high: #4b2100;
+  --sl-color-white: #21160e;
+  --sl-color-gray-1: #302319;
+  --sl-color-gray-2: #574638;
+  --sl-color-gray-3: #786553;
+  --sl-color-gray-4: #b6a28e;
+  --sl-color-gray-5: #e3d6c8;
+  --sl-color-gray-6: #f5eee7;
+  --sl-color-black: #fffaf5;
+}
+
+.hero {
+  padding-block: 2rem;
+}
+
+.hero .tagline {
+  max-width: 58ch;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  line-height: 1.5;
+}
+
+.hero h1 {
+  letter-spacing: -0.055em;
+}
+
+.sl-markdown-content .mega-claim {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.sl-markdown-content code {
+  font-variant-ligatures: none;
+}
+
+.sl-badge {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
