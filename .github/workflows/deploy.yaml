@@ -5,28 +5,29 @@
 name: Deploy Docs
 on:
   push:
+    branches:
+      - "**"
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/next' }}
 permissions:
   contents: read
-env:
-  CLOUDFLARE_PROJECT_NAME: ${{ vars.CLOUDFLARE_PROJECT_NAME || 'charx-docs' }}
-  DEPLOY_BRANCH: ${{ github.ref_name }}
 jobs:
   deploy:
     name: Deploy to Cloudflare Pages
     runs-on: ubuntu-26.04
-    timeout-minutes: 600
+    environment: cloudflare-docs
+    timeout-minutes: 15
+    env:
+      # Job-level so environment-scoped variables are visible.
+      CLOUDFLARE_PROJECT_NAME: ${{ vars.CLOUDFLARE_PROJECT_NAME || 'charx-docs' }}
+      DEPLOY_BRANCH: ${{ github.ref_name }}
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
         with:
           egress-policy: audit
-          allowed-endpoints: >
-            api.cloudflare.com:443
-            *.cloudflare.com:443
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
