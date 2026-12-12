@@ -23,6 +23,7 @@ gitleaks = "8.30.1"
 hk = { version = "2.15.0", workflow = "release.yml" }
 jactionlint = { version = "latest", workflow = "release.yaml" }
 jq = "1.8.2"
+markdownlint-cli2 = "0.24.2"
 "pypi:reuse" = "6.3.0"
 "pypi:texthooks" = "1.0.0"
 python = "3.15"
