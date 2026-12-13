@@ -4,9 +4,9 @@
 # SPDX-License-Identifier: 0BSD
 name: Deploy Docs
 on:
-  push:
-    branches:
-      - "**"
+  # push:
+  #   branches:
+  #     - "**"
   workflow_dispatch:
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
