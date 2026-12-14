@@ -1,9 +1,9 @@
 ---
-title: The ASCII Awakening
-description: A tiny crate with an unreasonable amount of pattern energy.
+title: The ASCII Pattern Awakening
+description: A tiny crate with providing unreasonable amount of pattern energy.
 template: splash
 hero:
-  title: "Meet **charx**."
+  title: "Meet charx"
   tagline: "The ASCII predicate power-up your pattern matching did not know it was legally entitled to request."
   actions:
     - text: Install the crate
@@ -52,7 +52,7 @@ assert_eq!(trimmed, "hello");
 
 ## The entire pitch, in three cards
 
-<CardGrid stagger>
+<CardGrid >
   <Card title="A very specific superpower" icon="target">
     By-value variants of `char::is_ascii*`. That is the product. That is the mission. That is the whole cinematic universe.
   </Card>
@@ -62,11 +62,14 @@ assert_eq!(trimmed, "hello");
   <Card title="No grand framework" icon="package">
     A small, focused utility with no dependencies. It does one thing, then gets out of your way.
   </Card>
+  <Card title="Guaranteed Stability" icon="package">
+    The project is __done__. Not much needs to be added.
+  </Card>
 </CardGrid>
 
 ## The doctrine
 
-1. You have a `char`.
+1. You have a [`char`](https://doc.rust-lang.org/std/primitive.char.html).
 2. You want to ask whether it is an ASCII digit, letter, whitespace character, or another supported category.
 3. You want to pass that test somewhere that expects `fn(char) -> bool`.
 4. `charx` says: "Say less."
