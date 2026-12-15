@@ -31,6 +31,7 @@ export default defineConfig({
           label: "Field manual",
           items: [
             { label: "Pattern recipes", slug: "guides/patterns" },
+            { label: "Real-world questions", slug: "real-world" },
             { label: "API reference", slug: "reference" },
             { label: "Compatibility & scope", slug: "compatibility" },
           ],

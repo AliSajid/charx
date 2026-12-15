@@ -1,0 +1,94 @@
+---
+title: Real-world questions
+description: The Stack Overflow problem that explains why charx exists.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+# Real-world questions
+
+## The case of the missing ampersand
+
+A Rust developer wants to find ASCII alphanumeric characters in a string. They try two methods that look like they ought to be interchangeable:
+
+```rust
+"s".matches(char::is_alphanumeric).collect();
+"s".matches(char::is_ascii_alphanumeric).collect();
+```
+
+The first compiles. The second does not.
+
+This is not a typo, and it is not `matches` being difficult for sport. The two methods have different function signatures.
+
+## Same kind of question, different function shape
+
+The important distinction is the receiver:
+
+```rust
+// Simplified signatures:
+fn is_alphanumeric(self) -> bool
+fn is_ascii_alphanumeric(&self) -> bool
+```
+
+`char::is_alphanumeric` takes the `char` by value. `char::is_ascii_alphanumeric` takes a reference to the `char`.
+
+But `str::matches` accepts a predicate that implements `FnMut(char) -> bool`. In other words, it calls the predicate with a `char`, not a `&char`.
+
+So the first method has a compatible function shape, while the second does not. The compiler's diagnostic says exactly that:
+
+- **Expected:** `fn(char) -> bool`
+- **Found:** `fn(&char) -> bool`
+
+The extra lifetime notation in the original diagnostic (`for<'r>`) describes the reference's lifetime. It is not the central issue here. The central issue is the ampersand.
+
+## The standard-library workaround
+
+You can adapt the method with a closure:
+
+```rust
+let matches: Vec<_> = "s"
+    .matches(|c: char| c.is_ascii_alphanumeric())
+    .collect();
+```
+
+The closure receives a `char` by value, then calls the method on that character. Rust automatically borrows the receiver as needed.
+
+This is perfectly valid Rust. It is also a little adapter you have to write whenever you want to pass that method as a predicate.
+
+## The charx version
+
+`charx` provides a free function with the predicate signature that `matches` expects:
+
+```rust
+use charx::is_ascii_alphanumeric;
+
+let matches: Vec<_> = "s"
+    .matches(is_ascii_alphanumeric)
+    .collect();
+```
+
+The difference is not what gets tested. Both approaches ask whether a character is an ASCII alphanumeric character. The difference is how the predicate is packaged:
+
+| Approach | Predicate shape | Usable directly with `matches`? |
+| --- | --- | --- |
+| `char::is_ascii_alphanumeric` | `fn(&char) -> bool` | No |
+| Closure adapter | `FnMut(char) -> bool` | Yes |
+| `charx::is_ascii_alphanumeric` | `fn(char) -> bool` | Yes |
+
+## Why did the standard library end up this way?
+
+The signature difference is historical. The ASCII methods were moved from the older, deprecated `AsciiExt` trait onto `char`. By the time that happened, the `&self` receiver signature of `is_ascii_alphanumeric` was already stable and in use. Changing a stable method's signature could break existing code, so the receiver was retained for backwards compatibility.
+
+That history explains the inconsistency; it does not make the API shape any less awkward when you want a function pointer for a pattern predicate.
+
+## What this tells us about charx
+
+This is the use case in one sentence: **`charx` gives you by-value, standalone versions of the ASCII character predicates so you can pass them directly to APIs that expect `FnMut(char) -> bool`.**
+
+It does not add a new definition of ASCII, change Rust's pattern-matching rules, or make the closure workaround impossible. It removes the need to write that small adapter yourself and gives you reusable predicate functions.
+
+The original discussion is on [Stack Overflow: "Match string with `char::is_ascii_alphanumeric` fails, whereas `char::is_alphanumeric` compiles"](https://stackoverflow.com/questions/57835790/match-string-with-char-is-ascii-alphanumeric-fails-whereas-char-is-alphanumeric).
+
+<Aside type="tip" title="The useful takeaway">
+  If a pattern API says it wants `FnMut(char) -> bool`, look closely at the argument type of the function you are passing. A method taking `&self` and a function taking `self` may test exactly the same thing, but they are not interchangeable function pointers.
+</Aside>

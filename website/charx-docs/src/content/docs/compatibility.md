@@ -1,6 +1,6 @@
 ---
 title: Compatibility & scope
-description: What charx does, what it does not do, and the compiler baseline.
+description: What `charx` does, what it does not do, and the compiler baseline.
 ---
 
 ## Rust version
@@ -17,13 +17,13 @@ The published 1.1.0 release has no runtime dependencies.
 
 The crate is distributed under the Zero-Clause BSD (0BSD) license. See the repository's `LICENSE` file for the authoritative text.
 
-## What charx does
+## What `charx` does
 
 - Provides by-value `char`-taking variants of the ASCII predicate family.
 - Makes those predicates directly usable where a `fn(char) -> bool` pattern predicate is expected.
 - Mirrors the corresponding standard-library predicate semantics.
 
-## What charx does not do
+## What `charx` does not do
 
 - It does not replace Rust's `char` type.
 - It does not add Unicode normalization or Unicode character-property classification.

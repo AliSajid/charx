@@ -1,6 +1,6 @@
 ---
 title: API reference
-description: The complete public function inventory for charx.
+description: The complete public function inventory for `charx`.
 ---
 
 Eleven functions. One coherent idea. A frankly irresponsible amount of confidence.
@@ -47,4 +47,4 @@ instead of introducing an adapter closure solely to bridge the parameter shape.
 
 The generated API documentation is also available on docs.rs:
 
-[charx 1.1.0 on docs.rs](https://docs.rs/charx/1.1.0/charx/)
+[`charx` 1.1.0 on docs.rs](https://docs.rs/charx/1.1.0/charx/)
