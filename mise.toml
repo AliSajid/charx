@@ -19,7 +19,7 @@ cargo-nextest = "0.9.152"
 cocogitto = "7.0.0"
 gitleaks = "8.30.1"
 hk = { version = "2.15.0", workflow = "release.yml" }
-jactionlint = { version = "latest", workflow = "release.yaml" }
+arbitre = { version = "latest", workflow = "release.yaml" }
 jq = "1.8.2"
 "npm:prettier" = "3.10.2"
 "pypi:reuse" = "6.3.0"
