@@ -17,6 +17,24 @@ name = "charx"
 path = "src/lib.rs"
 crate-type = ["staticlib", "dylib", "lib"]
 
+[[example]]
+name = "std-predicate"
+path = "examples/std_predicate.rs"
+test = false
+doc = false
+required-features = ["std-char-compile"]
+
+[[example]]
+name = "closure-adapter"
+path = "examples/closure_adapter.rs"
+
+[[example]]
+name = "charx-predicate"
+path = "examples/charx_predicate.rs"
+
+[features]
+std-char-compile = []
+
 [profile.dev]
 opt-level = 0
 debug = true

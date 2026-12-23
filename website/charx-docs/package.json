@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@astrojs/starlight": "^0.43.4",
+    "astro": "^7.5.3"
+  },
+  "name": "charx-docs",
+  "private": true,
+  "scripts": {
+    "astro": "astro",
+    "build": "astro build",
+    "dev": "astro dev",
+    "prebuild": "python3 scripts/generate-examples.py",
+    "predev": "python3 scripts/generate-examples.py",
+    "preview": "astro preview"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

@@ -1,0 +1,14 @@
+{
+  "aube": {
+    "allowBuilds": {
+      "esbuild": true,
+      "sharp": true,
+      "workerd": true
+    }
+  },
+  "dependencies": {
+    "wrangler": "4.171.0"
+  },
+  "name": "mise-npm-install",
+  "private": true
+}

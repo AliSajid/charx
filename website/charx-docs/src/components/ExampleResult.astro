@@ -1,0 +1,128 @@
+
+---
+// import generated from "../data/generated-examples.json";
+
+const examples = [
+  {
+    id: "std-predicate",
+    title: "1. The standard-library method",
+    description:
+      "This does not compile: the method item accepts &char, but the pattern predicate must accept char.",
+    label: "Expected compile error",
+  },
+  {
+    id: "closure_adapter",
+    title: "2. The closure adapter",
+    description:
+      "This compiles. The closure receives char by value and calls the standard-library method on it.",
+    label: "Compiles",
+  },
+  {
+    id: "charx_predicate",
+    title: "3. The charx function",
+    description:
+      "This compiles without an adapter closure. charx exposes the predicate with the signature the pattern API expects.",
+    label: "Compiles",
+  },
+];
+
+const byId = Object.fromEntries(
+  // generated.examples.map((example) => [example.id, example])
+  examples.map((example) => [example.id, example])
+);
+---
+
+<div class="example-results">
+  {examples.map((example) => {
+    const result = byId[example.id];
+
+    return (
+      <section class="example">
+        <header>
+          <h3>{example.title}</h3>
+          <span class:list={{
+            "status": true,
+            "status-error": result.status === "compile-error",
+            "status-success": result.status === "success",
+          }}>
+            {example.label}
+          </span>
+        </header>
+
+        <p>{example.description}</p>
+
+        {result.status === "compile-error" ? (
+          <pre class="diagnostics"><code>{result.diagnostics}</code></pre>
+        ) : (
+          <pre class="output"><code>{result.output}</code></pre>
+        )}
+      </section>
+    );
+  })}
+</div>
+
+<style>
+  .example-results {
+    display: grid;
+    gap: 1.5rem;
+    margin-block: 1.5rem;
+  }
+
+  .example {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    min-width: 0;
+  }
+
+  .example header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+  }
+
+  .example h3 {
+    margin: 0;
+  }
+
+  .example p {
+    margin-block: 0.75rem;
+  }
+
+  .status {
+    font-size: 0.75rem;
+    font-weight: 650;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    white-space: nowrap;
+  }
+
+  .status-error {
+    color: var(--sl-color-red);
+    background: var(--sl-color-red-low);
+  }
+
+  .status-success {
+    color: var(--sl-color-green);
+    background: var(--sl-color-green-low);
+  }
+
+  pre {
+    overflow-x: auto;
+    margin: 0;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+  }
+
+  .output {
+    background: var(--sl-color-gray-6);
+  }
+
+  .diagnostics {
+    background: var(--sl-color-red-low);
+  }
+</style>
