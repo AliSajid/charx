@@ -25,6 +25,7 @@ export default defineConfig({
           items: [
             { label: "The ASCII Awakening", slug: "index" },
             { label: "Installation & first contact", slug: "getting-started" },
+            { label: "Comparison", slug: "the-missing-ampersand" },
           ],
         },
         {

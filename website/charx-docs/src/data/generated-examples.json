@@ -1,0 +1,22 @@
+{
+  "examples": [
+    {
+      "diagnostics": "error[E0631]: type mismatch in function arguments\n    --> examples/std_predicate.rs:4:44\n     |\n   4 | ...ut.matches(char::is_ascii_alphanumeric).coll...\n     |       ------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n     |       |       |\n     |       |       expected due to this\n     |       |       found signature defined here\n     |       required by a bound introduced by this call\n     |\n     = note: expected function signature `fn(_) -> _`\n                found function signature `fn(&_) -> _`\n     = note: required for `fn(_) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}` to implement `Pattern`\nnote: required by a bound in `core::str::<impl str>::matches`\n    --> /Users/aimami/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/str/mod.rs:2043:23\n     |\n 131 | ...r {\n...\n2043 | ... fn matches<P: Pattern>(&self, pat: P) -> Ma...\n     |                   ^^^^^^^ required by this bound in `core::str::<impl str>::matches`\n     = note: the full name for the type has been written to '/Users/aimami/experiments/rust-projects/charx/target/debug/build/charx/b1f44e632432a646/out/std_predicate.long-type-17641505671738631450.txt'\n     = note: consider using `--verbose` to print the full type name to the console\nhelp: consider wrapping the function in a closure\n     |\n   4 |     let matches: Vec<&str> = input.matches(|arg0: char| char::is_ascii_alphanumeric(&arg0)).collect();\n     |                                            ++++++++++++                            +++++++\n\nerror[E0599]: the method `collect` exists for struct `Matches<'_, _>`, but its trait bounds were not satisfied\n   --> examples/std_predicate.rs:4:73\n    |\n  4 | ..._alphanumeric).collect();\n    |                   ^^^^^^^ method cannot be called on `Matches<'_, _>` due to unsatisfied trait bounds\n    |\n   ::: /Users/aimami/.rustup/toolchains/stable-aarch64-apple-darwin/lib/rustlib/src/rust/library/core/src/str/iter.rs:492:9\n    |\n492 | ...   pub struct $forward_iterator<'a, P: Pattern>(pub(super) $internal_iterator<'a, P>);\n    |       ----------------------------------------------------------------------------------- doesn't satisfy `_: Iterator` or `_: MetaSized`\n    |\n    = note: the following trait bounds were not satisfied:\n            `for<'a> fn(&'a char) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}: Pattern`\n            which is required by `Matches<'_, for<'a> fn(&'a char) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}>: Iterator`\n            `Matches<'_, for<'a> fn(&'a char) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}>: MetaSized`\n            which is required by `&mut Matches<'_, for<'a> fn(&'a char) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}>: Iterator`\n            `Matches<'_, for<'a> fn(&'a char) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}>: Iterator`\n            which is required by `&mut Matches<'_, for<'a> fn(&'a char) -> bool {char::methods::<impl char>::is_ascii_alphanumeric}>: Iterator`\n    = note: the full name for the type has been written to '/Users/aimami/experiments/rust-projects/charx/target/debug/build/charx/b1f44e632432a646/out/std_predicate.long-type-3722440632164570450.txt'\n    = note: consider using `--verbose` to print the full type name to the console\n\nSome errors have detailed explanations: E0599, E0631.\nFor more information about an error, try `rustc --explain E0599`.",
+      "id": "std-predicate",
+      "output": "",
+      "status": "compile-error"
+    },
+    {
+      "diagnostics": "",
+      "id": "closure-adapter",
+      "output": "[\"R\", \"u\", \"s\", \"t\", \"2\", \"0\", \"2\", \"6\"]",
+      "status": "success"
+    },
+    {
+      "diagnostics": "",
+      "id": "charx-predicate",
+      "output": "[\"R\", \"u\", \"s\", \"t\", \"2\", \"0\", \"2\", \"6\"]",
+      "status": "success"
+    }
+  ]
+}

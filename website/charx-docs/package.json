@@ -9,6 +9,8 @@
     "astro": "astro",
     "build": "astro build",
     "dev": "astro dev",
+    "prebuild": "python3 scripts/generate-examples.py",
+    "predev": "python3 scripts/generate-examples.py",
     "preview": "astro preview"
   },
   "type": "module",

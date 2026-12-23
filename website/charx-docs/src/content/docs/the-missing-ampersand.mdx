@@ -1,0 +1,24 @@
+---
+title: The Case of the Missing Ampersand
+description: Why char::is_ascii_alphanumeric cannot be passed directly to str::matches, and how charx solves the signature mismatch.
+---
+
+import ExampleResult from "../../components/ExampleResult.astro";
+
+# The case of the missing ampersand
+
+The problem is not that Rust cannot use the standard-library method
+as a predicate. It can -- but it needs an adapter.
+
+The difference is in the function signatures:
+
+- `char::is_ascii_alphanumeric` takes `&char`.
+- A string pattern predicate takes `char`.
+- `charx::is_ascii_alphanumeric` takes `char`.
+
+Here are the three cases compiled during the documentation build.
+
+<ExampleResult />
+
+The closure is perfectly valid Rust. It simply adapts one signature
+to another. `charx` removes the need to write that adapter yourself.
