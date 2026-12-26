@@ -20,11 +20,11 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 600
     container:
-      image: xd009642/tarpaulin:develop-nightly@sha256:cbffe9132ffb54c6e4b5c0fcbce0182f59193775c90425ff79920f6e0c44b69d
+      image: xd009642/tarpaulin:develop-nightly@sha256:29a6198649b353e4f9f49143b3189f93dbd6a4a77eead907b9dbc6eaddba1b21
       options: --security-opt seccomp=unconfined
     steps:
       - name: Harden the runner (Audit all outbound calls)
-        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab # v2.24.0
+        uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c # v2.24.1
         with:
           egress-policy: audit
       - name: Checkout
@@ -32,7 +32,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Setup mise-en-place
-        uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        uses: jdx/mise-action@a5ec3d509d64a7ab52a24d42140b1d69468bb72d # v5.7.1
         with:
           install: true
           experimental: true
@@ -49,7 +49,7 @@ jobs:
           cargo llvm-cov --no-report --doc
           cargo llvm-cov report --doctests --lcov --output-path lcov.info
       - name: Upload Code Coverage to `codecov.io`
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           files: lcov.info
           token: ${{ secrets.CODECOV_TOKEN }}
