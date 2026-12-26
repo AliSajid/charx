@@ -6,7 +6,7 @@
 binstall_only = false
 
 [tools]
-"aqua:taiki-e/cargo-llvm-cov" = "0.9.3"
+"aqua:taiki-e/cargo-llvm-cov" = "0.9.4"
 cargo-binstall = "1.29.0"
 cargo-nextest = "0.9.152"
 "cargo:bacon" = "3.26.0"
